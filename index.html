@@ -2,17 +2,22 @@
 <html lang="uk">
 <head>
   <meta name="robots" content="noindex">
-  <!-- Google tag (gtag.js) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=G-DVHX3G2VJV"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'G-DVHX3G2VJV', {
-    'cookie_flags': 'SameSite=None;Secure'
-  });
-</script>
+  <!-- Google tag (gtag.js): грузим только если тренажёр открыт сам по себе.
+       Во фрейме на mindworldschool.com посещение уже считает счётчик сайта —
+       второй счётчик во фрейме задваивал посетителей (источник «mindworldschool.com / referral»). -->
+  <script>
+    window.dataLayer = window.dataLayer || [];
+    // gtag есть всегда, чтобы вызовы событий не ломали тренажёр во фрейме
+    window.gtag = function () { window.dataLayer.push(arguments); };
+    if (window.top === window.self) {
+      var gaScript = document.createElement('script');
+      gaScript.async = true;
+      gaScript.src = 'https://www.googletagmanager.com/gtag/js?id=G-DVHX3G2VJV';
+      document.head.appendChild(gaScript);
+      gtag('js', new Date());
+      gtag('config', 'G-DVHX3G2VJV');
+    }
+  </script>
   <meta charset="UTF-8">
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no">
   <title>Знайди першим — MindWorld School</title>
